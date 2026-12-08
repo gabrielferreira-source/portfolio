@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Gabriel Ferreira</title>
+<meta name="claude:search" content="Portfolio de marketing, conteúdo e tecnologia em uma página longa. Abre num estúdio cinza com um celular tocando um Reel e widgets de interface de celular ao redor, e segue por faixas escuras e claras com vídeos, posts reais de Instagram, fotos de evento, matérias de imprensa e telas de sites. Funciona como um currículo criativo com resultados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..900&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: currículo criativo para recrutador; confiante, direto, com prova real em cada dobra
+   IDEA   o estúdio da ref. 2 vira vitrine: o celular mostra o trabalho rodando e a vida digital (notificações, widgets) prova o resultado
+   PICTURE celular real tocando o anúncio de Meta Ads no centro do estúdio, cercado por bio, menu de skills e notificações com resultados
+   COLOUR estúdio #e7e7ea / noite #0d0f0d / tinta #111 / verde-lima #b8e35a (família do verde da marca) / branco
+   TYPE   Archivo largo (wdth 118) 800 nos títulos + Geist no texto
+   LAYOUT faixas alternando estúdio claro e noite; cada faixa tem uma composição própria (celulares em fila, mosaico, mural, janelas) */
+:root{color-scheme:light;--st:#e7e7ea;--nt:#0d0f0d;--nt2:#171a17;--ink:#111311;--mut:#5b5e5b;--mutd:#a9aea8;--lime:#b8e35a;--line:rgba(0,0,0,.09);--lined:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--st);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Geist,sans-serif;font-stretch:118%;margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(36px,5.6vw,76px);font-weight:800;text-transform:uppercase}
+h3{font-size:22px;font-weight:700;font-stretch:110%}
+p{margin:0 0 12px;text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(64px,9vw,128px)}
+.night{background:var(--nt);color:#f3f5f1}
+.night p{color:#c9cdc6}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:60ch}
+.k{font:600 15px Geist;color:var(--mut);margin-bottom:14px}
+.night .k{color:var(--lime)}
+.blank{color:var(--mut);font-style:italic}
+/* nav */
+.nav{position:sticky;top:12px;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:max-content;max-width:calc(100% - 24px);margin:12px auto 0;padding:5px;border-radius:99px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line),0 6px 18px -10px rgba(0,0,0,.25)}
+.nav a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;color:var(--ink)}
+.nav a:hover,.nav a:focus-visible{background:var(--st);outline:none}
+.nav .cta{background:var(--ink);color:#fff}
+/* hero */
+.hero{text-align:center;padding-top:clamp(36px,5vw,64px)}
+.kick{font:300 clamp(18px,2.6vw,32px) Archivo,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase}
+.big{font-size:clamp(34px,10.2vw,150px);font-weight:800;text-transform:uppercase;line-height:.92;margin-top:4px;letter-spacing:-.02em}
+.stage{position:relative;max-width:1240px;margin:clamp(-18px,-1.5vw,0px) auto 0;min-height:640px;display:grid;place-items:end center;padding-bottom:28px}
+.phone{position:relative;width:min(300px,72vw);aspect-ratio:9/19;border-radius:44px;background:#0b0b0c;padding:10px;box-shadow:0 2px 0 #3a3a3e inset,0 40px 60px -30px rgba(0,0,0,.55)}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:34px;background:#111}
+.phone:after{content:"";position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0b0b0c}
+.slider{width:min(560px,100%);display:grid;gap:12px;justify-items:center}
+.slides{width:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;height:clamp(520px,48vw,650px);display:grid;place-items:end center;position:relative}
+.scene2{place-items:end center}
+.avvid{height:100%;width:auto;max-width:100%;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 52%,#000 62%,transparent 100%)}
+.sctl{display:flex;align-items:center;gap:12px}
+.sctl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);box-shadow:0 6px 16px -10px rgba(0,0,0,.4);font-size:18px;cursor:pointer;color:var(--ink)}
+.sctl button:focus-visible{outline:2px solid var(--ink)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:4px;background:#b9babe;transition:width .25s,background .25s}
+.dots i.on{width:22px;background:var(--ink)}
+.floor{position:absolute;bottom:10px;left:50%;width:520px;max-width:90%;height:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);z-index:-1}
+.w{position:absolute;text-align:left;background:rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 24px -14px rgba(0,0,0,.3)}
+.bio{left:3%;top:7%;width:270px;padding:16px 18px;font-size:14px;line-height:1.45}
+.bio b,.bio a{display:block;text-align:center}
+.bio b{font-size:15px;margin-bottom:6px}
+.bio a{color:#0a6cff;text-decoration:none;font-weight:600;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.call{left:4%;top:52%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:#141416;color:#fff;border-radius:99px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font:800 15px Archivo;flex:none}
+.call b{display:block;font-size:14px}.call small{font-size:13px;opacity:.7}
+.btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.menu{right:3%;top:5%;width:250px;padding:6px;background:rgba(30,32,30,.92);color:#fff}
+.menu .t{display:inline-block;background:#000;border-radius:12px;padding:6px 14px;font-size:13px;font-weight:600;margin:4px 4px 8px}
+.menu ul{margin:0;padding:0;list-style:none}
+.menu li{display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;border-top:1px solid rgba(255,255,255,.08)}
+.menu li.on{color:var(--lime)}
+.notes{right:2%;top:46%;width:300px;display:grid;gap:8px;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 24px -16px rgba(0,0,0,.35);font-size:13.5px;line-height:1.35}
+.nt i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:800 12px Archivo;font-style:normal;color:#fff}
+.nt b{display:block;font-size:13px}
+.nt span{color:var(--mut);font-size:12.5px}
+.dock{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:max-content;max-width:calc(100% - 32px);margin:8px auto 0;padding:12px 14px;border-radius:26px;background:rgba(255,255,255,.7);box-shadow:0 1px 0 #fff inset,0 10px 24px -16px rgba(0,0,0,.3)}
+.ic{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font:800 16px Archivo;color:#fff;flex:none}
+/* instagram */
+.ig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:40px}
+.igp{background:#000;border:1px solid var(--lined);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.igtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:center}
+.igav{width:clamp(76px,8vw,104px);aspect-ratio:1;border-radius:50%;background:#141614;display:grid;place-items:center;border:1px solid #262a26}
+.igav img{width:72%}
+.igname{font-size:20px;font-weight:600}
+.igstats{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 10px;font-size:15px;color:#e8ebe5}
+.igbio{font-size:14px;line-height:1.45;margin:0;color:#e8ebe5!important}
+.igbio span{color:#b3c9ff}
+.ighl{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.ighl div{text-align:center;font-size:12.5px;color:#e8ebe5}
+.ighl i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:#111;border:2px solid #2c312c;box-shadow:0 0 14px -4px rgba(184,227,90,.45) inset}
+.ighl svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reelrow{scrollbar-color:#3a403a transparent;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:40px}
+.reelrow figure{flex:0 0 clamp(150px,16vw,210px);margin:0;scroll-snap-align:start}
+.reelrow img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.reelrow figcaption{font-size:13px;color:var(--mutd);margin-top:8px}
+.jump{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:28px 0 6px;font:800 clamp(32px,3.6vw,52px)/1 Archivo;white-space:nowrap;font-stretch:118%;letter-spacing:-.02em}
+.jump em{font-style:normal;color:var(--lime)}
+.jump small{font:500 15px Geist;color:var(--mutd);white-space:normal;flex-basis:100%}
+.facts{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--lined)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--lined);font-size:15px}
+.facts b{color:#fff;font-weight:600;white-space:nowrap}
+.ba{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,.7fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:40px}
+.ba figure{margin:0}
+.ba figcaption{font-size:14px;color:var(--mutd);margin-top:12px;max-width:42ch}
+.ba figcaption b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.oldph{border-radius:30px;background:#000;padding:8px;border:1px solid #2a2e2a;box-shadow:0 30px 50px -30px rgba(0,0,0,.8)}
+.oldph img{width:100%;border-radius:22px}
+.bamid{text-align:center}
+.bamid .jump{justify-content:center;margin:0}
+.bamid p{font-size:15px;margin:8px 0 0}
+.bamid b{color:var(--lime)}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.grid9 img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cap{font-size:13px;color:var(--mutd);margin-top:10px}
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:44px}
+.reels .phone{width:100%;border-radius:34px;padding:7px}
+.reels .phone video{border-radius:28px}
+.reels .phone:after{top:13px;width:60px;height:16px;margin-left:-30px}
+.rl b{display:block;margin-top:14px;font-size:15px;color:#fff}
+.rl span{font-size:13.5px;color:var(--mutd)}
+.covers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:40px}
+.covers img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+/* eventos */
+.ws{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:40px}
+.ws .big1{grid-row:span 2}
+.ws img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.wsnum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.wsnum div{border-top:2px solid var(--ink);padding-top:10px}
+.wsnum b{display:block;font:800 clamp(28px,3.4vw,44px)/1.05 Archivo;font-stretch:115%}
+.wsnum span{font-size:14px;color:var(--mut)}
+.evrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);margin-top:clamp(56px,7vw,96px);align-items:center}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.strip .wide{grid-column:span 2;aspect-ratio:auto;height:100%}
+.strip.ong .wide{object-position:center}
+.list{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+/* imprensa */
+.press{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:36px}
+.press figure{flex:0 0 min(440px,82vw);scroll-snap-align:start;margin:0}
+.win{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 18px 30px -24px rgba(0,0,0,.5)}
+.win:before{content:"";display:block;height:22px;background:#ececef;background-image:radial-gradient(circle at 12px 11px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 26px 11px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 40px 11px,#28c840 4px,transparent 4.5px)}
+.press figcaption{font-size:14px;margin-top:10px;color:var(--mut)}
+.press-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.score{font:800 clamp(44px,6vw,84px)/1 Archivo;font-stretch:118%}
+.score small{display:block;font:500 15px Geist;color:var(--mut);margin-top:6px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.arrows button:focus-visible{outline:2px solid var(--ink)}
+/* galeria */
+.masonry{columns:4 220px;column-gap:12px;margin-top:40px}
+.masonry img{width:100%;margin-bottom:12px;border-radius:12px;break-inside:avoid}
+/* web */
+.wb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+.wb h3{margin-bottom:10px}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wins .win img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.vwin video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tg{font-size:13px;font-weight:500;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.night .tg{background:transparent;border-color:var(--lined);color:#e6e9e3}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);margin-top:40px}
+.msg{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:86%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.4}
+.me{align-self:flex-end;background:#0a6cff;color:#fff;border-bottom-right-radius:6px}
+.you{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+.cols h3{font-size:17px;margin-bottom:10px}
+.cols p,.cols li{font-size:15px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{padding:6px 0;border-bottom:1px solid var(--line)}
+.bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--v),#d5d6d9 var(--v));margin:6px 0 2px}
+.end{text-align:center}
+.ctx{display:flex;flex-wrap:wrap;justify-content:center;width:max-content;max-width:100%;margin:26px auto 0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+.ctx a{padding:13px 20px;font-weight:600;font-size:15px;text-decoration:none;border-right:1px solid var(--line)}
+.ctx a:last-child{border:0}
+.ctx a:hover,.ctx a:focus-visible{background:var(--st);outline:none}
+.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;font-size:14px}
+.contacts a{background:#fff;border-radius:14px;padding:10px 16px;text-align:left;text-decoration:none;font-weight:500;min-height:44px;overflow-wrap:anywhere}
+.contacts a:hover,.contacts a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.contacts span{display:block;font-size:12.5px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 40px}
+@media(max-width:1000px){.ba{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.bamid{grid-column:1/-1;order:-1}.ig,.wb,.about,.evrow{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.covers{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.stage{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0;padding-inline:16px}.stage .w{position:relative;left:auto;right:auto;top:auto;width:100%;max-width:380px}.notes{order:3}.floor{display:none}}
+@media(max-width:600px){.ba{grid-template-columns:minmax(0,1fr)}.oldph{max-width:300px;margin:0 auto}.ws{grid-template-columns:minmax(0,1fr)}.ws .big1{grid-row:auto}.wsnum{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.wins{grid-template-columns:minmax(0,1fr)}.nav a{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Seções">
+<a href="#instagram">Instagram</a><a href="#eventos">Eventos</a><a href="#imprensa">Imprensa</a><a href="#design">Design</a><a href="#web">Web</a><a class="cta" href="#contato">Contato</a>
+</nav>
+
+<header class="hero">
+<div class="kick">Marketing, conteúdo &amp;</div>
+<h1 class="big">Tecnologia</h1>
+</header>
+
+<section class="stage" aria-label="Apresentação">
+<div class="slider">
+<div class="slides" id="slides" tabindex="0" aria-label="Destaques do topo, arraste para o lado">
+<div class="slide"><div class="phone"><video src="assets/v1.mp4" poster="assets/v1-poster.webp" muted loop playsinline preload="metadata" data-auto aria-label="Anúncio em vídeo do evento Hypershell, feito para Meta Ads"></video></div></div>
+<div class="slide scene2"><video class="avvid" src="assets/v6.mp4" poster="assets/v6-poster.webp" muted loop playsinline preload="none" data-auto aria-label="Avatar 3D de Gabriel sentado numa cadeira de design, tomando café"></video></div>
+</div>
+<div class="sctl"><button type="button" id="sp" aria-label="Slide anterior">←</button><span class="dots" id="dots"><i class="on"></i><i></i></span><button type="button" id="sn" aria-label="Próximo slide">→</button></div>
+</div>
+<div class="floor"></div>
+<div class="w bio"><b>Criador, estrategista, dev</b>Sou assistente de marketing na Gohobby. Planejo, roteirizo, edito, organizo o evento e construo a ferramenta que o comercial usa.<a href="#contato">Me contrate</a></div>
+<div class="w menu"><span class="t">Skills</span><ul>
+<li>Instagram e Reels <span>★</span></li><li>Edição de vídeo <span>★</span></li><li>Eventos e feiras <span>★</span></li><li class="on">IA generativa <span>★</span></li><li>Sites e SEO <span>★</span></li><li>Automação e dados <span>★</span></li></ul></div>
+<div class="w call"><div class="av">GF</div><div><b>Gabriel Ferreira</b><small>Assistente de Marketing · Gohobby</small></div>
+<a class="btn" href="https://wa.me/5511973189921" target="_blank" rel="noopener" style="background:#34c759" aria-label="Chamar no WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a></div>
+<div class="w notes" aria-label="Resultados">
+<div class="nt"><i style="background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)">IG</i><div><b>Instagram · agora</b>5,9 mil → 39,6 mil seguidores<br><span>Mais de 1 milhão de interações em novembro</span></div></div>
+<div class="nt"><i style="background:#111">WS</i><div><b>Workshop Enterprise</b>Faturamento 50x maior que o investimento<br><span>45 participantes</span></div></div>
+<div class="nt"><i style="background:#249361">CT</i><div><b>Catálogo B2B · Black November</b>Faturamento de seis dígitos vindo do catálogo<br><span>Mais de 200 revendas usando</span></div></div>
+<div class="nt"><i style="background:#0a6cff">FE</i><div><b>DroneShow e Exposec</b>300 leads captados nos estandes</div></div>
+</div>
+</section>
+<div class="dock" id="dock" aria-label="Ferramentas que uso"></div>
+
+<section class="band night" id="instagram" style="margin-top:clamp(56px,8vw,110px)"><div class="wrap">
+<div class="k">Social media · do planejamento à edição</div>
+<h2>O Instagram que eu cuido</h2>
+<div class="ba">
+<figure class="old"><div class="oldph"><img src="assets/igold.webp" alt="Perfil @gohobby quando assumi: 5.914 seguidores, bio em lista de marcas e feed de promoções" loading="lazy"></div>
+<figcaption><b>Quando assumi</b>5.914 seguidores. Bio em lista de marcas, destaques genéricos e feed de promoções.</figcaption></figure>
+<div class="bamid"><div class="jump">5.914 <em>→</em> 39.610</div><p>seguidores desde que assumi o perfil, <b>quase 7 vezes mais</b></p></div>
+<figure class="now">
+<div class="igp" aria-label="Perfil @gohobby hoje">
+<div class="igtop"><div class="igav"><img src="assets/logo.png" alt="Logo Gohobby"></div>
+<div><b class="igname">gohobby</b><div class="igstats"><span><b>39,6 mil</b> seguidores</span><span><b>308</b> seguindo</span></div>
+<p class="igbio"><b>Gohobby</b><br>O futuro da tecnologia, hoje.<br>DJI · Unitree · EHang 216-S · CZI · Gohobby Sentinel · Hypershell<br><span>linktr.ee/gohobby</span></p></div></div>
+<div class="ighl" id="ighl"></div>
+</div>
+<figcaption><b>Hoje</b>39.610 seguidores. Posicionamento claro, destaques por linha de produto e conteúdo próprio em vídeo.</figcaption></figure>
+</div>
+<div class="ig">
+<div>
+<div class="facts" style="margin-top:0">
+<div><span>Interações em novembro</span><b>+1 milhão</b></div>
+<div><span>Planejamento editorial, roteiro e edição</span><b>eu</b></div>
+<div><span>Campanhas pagas</span><b>Meta Ads</b></div>
+<div><span>Capas de destaque, bio e identidade do feed</span><b>redesenhadas</b></div>
+</div>
+</div>
+<div><div class="grid9" id="grid9"></div><p class="cap">Posts recentes do @gohobby, capturados do perfil público.</p></div>
+</div>
+
+<div class="k" style="margin-top:clamp(64px,8vw,104px)">Vídeo · roteiro e edição</div>
+<h2>Reels que eu editei</h2>
+<div class="reels" id="reels"></div>
+<div class="reelrow" id="covers" tabindex="0" aria-label="Capas de Reels do @gohobby"></div>
+<p class="cap">Capas de Reels publicadas no @gohobby. Arraste para ver todas.</p>
+</div></section>
+
+<section class="band" id="eventos"><div class="wrap">
+<div class="k">Eventos · do orçamento ao palco</div>
+<h2>Workshop Enterprise</h2>
+<p class="lead" style="margin-top:18px">Evento próprio para revendas e clientes, com palestras, demonstração de voo e equipamentos em exposição. Cuidei do planejamento, dos convites e inscrições, dos fornecedores e da comunicação.</p>
+<div class="ws">
+<img class="big1" src="assets/ws049.webp" alt="Plateia do Workshop Enterprise assistindo a uma palestra na tenda" loading="lazy">
+<img src="assets/ws100.webp" alt="Drones expostos no gramado para a demonstração de voo" loading="lazy">
+<img src="assets/ws089.webp" alt="Participantes filmando a demonstração de voo" loading="lazy">
+</div>
+<div class="wsnum"><div><b>50x</b><span>o investimento em faturamento gerado</span></div><div><b>45</b><span>participantes</span></div><div><b>1 dia</b><span>de palestras e demonstração de voo</span></div></div>
+
+<div class="evrow">
+<div><h3>Evento de experiência Hypershell</h3><p style="margin-top:10px">Identidade completa do evento de demonstração do exoesqueleto em São Paulo, com anúncio em vídeo para Meta Ads e contagem regressiva no feed.</p>
+<ul class="list"><li>Backdrop 3 x 2 m e credenciais</li><li>Convites para feed, stories e WhatsApp</li><li>Cabeçalho de e-mail e posts de contagem</li><li>Anúncio em vídeo e três variações para teste</li></ul></div>
+<div class="strip"><img class="wide" src="assets/ev1.webp" alt="Backdrop do evento com logos Gohobby e Hypershell" loading="lazy"><img src="assets/ip2.webp" alt="Post de contagem regressiva, faltam 3 dias" loading="lazy"><img src="assets/ir05.webp" alt="Capa Teste antes de comprar, 10 de dezembro" loading="lazy"></div>
+</div>
+
+<div class="evrow">
+<div><h3>Estandes em feiras</h3><p style="margin-top:10px">Organização dos estandes na DroneShow (MundoGEO) e na Exposec, do projeto à montagem, com negociação com montadora e gráfica.</p>
+<div class="wsnum" style="grid-template-columns:minmax(0,1fr)"><div><b>300 leads</b><span>captados nos estandes</span></div></div></div>
+<div class="win"><img src="assets/mg3.webp" alt="Matéria no MundoGEO sobre a presença da Gohobby na DroneShow 2026" loading="lazy"></div>
+</div>
+
+<div class="evrow">
+<div><h3>Ação social: visita à ONG Nosso Sonho</h3><p style="margin-top:10px">Conduzo o projeto ESG da Gohobby, com doações dos colaboradores para ONGs pequenas, onde a ajuda faz diferença de verdade. Em 31/10/2025, o time levou as doações e passou a tarde com a turma da Nosso Sonho, numa visita com clima de Halloween.</p>
+<ul class="list"><li>Escolha das ONGs e organização da visita</li><li>Campanha interna de doação</li><li>Cobertura, edição e post de agradecimento</li><li>Novo formato para 2026: competição entre áreas, só com doação de itens</li></ul></div>
+<div class="strip ong"><img src="assets/ong1.webp" alt="Arte de agradecimento da visita à ONG Nosso Sonho" loading="lazy"><img class="wide" src="assets/ong3.webp" alt="Time da Gohobby reunido com a turma da ONG Nosso Sonho" loading="lazy"><img src="assets/ong2.webp" alt="Foto de grupo da visita à ONG Nosso Sonho" loading="lazy"></div>
+</div>
+
+<div class="evrow">
+<div><h3>Endomarketing e trade</h3><p style="margin-top:10px">Comunicados internos, pesquisa de clima, cards de bem-estar com avatar 3D e convites da confraternização. Para a rede, padronização da linha Agras: uniformes, envelopamento de veículos e fachadas de revenda, com gestão dos fornecedores.</p></div>
+<div class="strip"><img src="assets/en1.webp" alt="Comunicado de recesso de fim de ano" loading="lazy" style="aspect-ratio:4/3;grid-column:span 2"><img src="assets/tm1.webp" alt="Arte da campanha Agras" loading="lazy"><img src="assets/ws104.webp" alt="Atendimento no espaço de equipamentos do workshop" loading="lazy"></div>
+</div>
+</div></section>
+
+<section class="band" id="imprensa" style="background:#fff"><div class="wrap">
+<div class="press-head">
+<div><div class="k">Assessoria de imprensa</div><h2>Na imprensa do setor</h2>
+<p class="lead" style="margin-top:14px">Reviso os releases produzidos com a assessoria antes do envio: texto, nomes de produto e dados técnicos.</p></div>
+<div class="score">3 de 3<small>conteúdos enviados publicados no MundoGEO</small></div>
+</div>
+<div class="press" id="press" tabindex="0" aria-label="Matérias no MundoGEO"></div>
+<div class="arrows"><button type="button" id="pp" aria-label="Matéria anterior">←</button><button type="button" id="pn" aria-label="Próxima matéria">→</button></div>
+</div></section>
+
+<section class="band night" id="design"><div class="wrap">
+<div class="k">Design e direção de arte com IA</div>
+<h2>Peças e imagens</h2>
+<p class="lead" style="margin-top:14px">Carrosséis, capas, artes de campanha e fotos de produto geradas com IA sem perder a fidelidade ao produto real: foto real como base, reluz por IA e tipografia montada em camada vetorial.</p>
+<div class="masonry" id="masonry"></div>
+</div></section>
+
+<section class="band" id="web"><div class="wrap">
+<div class="k">Web, produto digital e automação</div>
+<h2>Ferramentas que eu construí</h2>
+<div class="wb">
+<div><h3>Catálogo B2B para revendas</h3>
+<p>Catálogo com login sem senha, preços protegidos, cotação que vira lead para o vendedor e painel com níveis de acesso. Na Black November, as cotações vindas dele somaram faturamento de seis dígitos. Mais de 200 revendas usando e mais de 50 cotações nos 3 primeiros meses.</p>
+<div class="tags"><span class="tg">HTML e CSS</span><span class="tg">Supabase</span><span class="tg">Docker</span><span class="tg">CRM de intenção</span></div>
+<div class="wins" style="margin-top:20px"><div class="win"><img src="assets/ct1.webp" alt="Página da campanha Black Friday no catálogo" loading="lazy"></div><div class="win"><img src="assets/ct2.webp" alt="Tela de login do catálogo de revendas, acesso sem senha por e-mail" loading="lazy"></div></div>
+</div>
+<div><h3>Páginas de produto com SEO</h3>
+<p>Páginas de lançamento para o site em WordPress, adaptadas das páginas oficiais dos fabricantes, entregues com o pacote de SEO.</p>
+<div class="tags"><span class="tg">WordPress</span><span class="tg">Yoast SEO</span><span class="tg">Copy</span></div>
+<div class="win vwin" style="margin-top:20px"><video src="assets/v5.mp4" poster="assets/v5-poster.webp" muted loop playsinline preload="metadata" data-auto aria-label="Vídeo do robô Unitree R1 usado na página de produto"></video></div>
+<div class="wins" style="margin-top:14px" id="pages"></div>
+</div>
+</div>
+<div class="wb" style="margin-top:clamp(48px,6vw,80px)">
+<div><h3>Automação de marketing</h3>
+<ul class="list"><li>Automações programadas no n8n</li><li>E-mail marketing no Builderall</li><li>Blog com página de aprovação semanal</li><li>Publicador único para várias redes</li><li>Carrinho abandonado e campanhas com rastreio</li></ul></div>
+<div class="wins"><div class="win"><img src="assets/au1.webp" alt="Página de aprovação de pautas do blog" loading="lazy"></div><div class="win"><img src="assets/es1.webp" alt="Capa do deck institucional para revendas" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="sobre" style="background:#fff"><div class="wrap">
+<div class="k">Sobre</div>
+<h2>Olá, eu sou Gabriel</h2>
+<div class="about">
+<div><p class="lead">Sou assistente de marketing na Gohobby, importadora e distribuidora de tecnologia: drones DJI, robôs Unitree, eVTOL e uma linha própria de produtos. Cuido do Instagram do planejamento à edição, organizo eventos e feiras, e construo as ferramentas que o time comercial usa.</p>
+<p>Quando falta uma ferramenta, eu construo. Quando falta conteúdo, eu produzo. Uso IA como parte do meu stack, com direção criativa e checagem de cada dado técnico na fonte do fabricante.</p></div>
+<div class="msg" aria-label="Conversa de apresentação">
+<div class="bub you">O que você faz, em uma frase?</div>
+<div class="bub me">Transformo produto técnico em conteúdo que vende, e construo as ferramentas que o comercial usa.</div>
+<div class="bub you">E fora do digital?</div>
+<div class="bub me">Workshop, estande de feira, trade para a rede de revendas e endomarketing.</div>
+</div>
+</div>
+<div class="cols">
+<div><h3>Formação</h3><p><b>Publicidade e Propaganda</b><br>Universidade Presbiteriana Mackenzie<br>Conclusão prevista para 2029</p></div>
+<div><h3>Cursos</h3><ul><li>Introdução a redes sociais</li><li>Análise de dados</li><li>Pacote Office</li></ul></div>
+<div><h3>Idiomas</h3><p style="margin:0">Português <span class="blank">nativo</span></p><div class="bar" style="--v:100%"></div><p style="margin:12px 0 0">Inglês <span class="blank">básico</span></p><div class="bar" style="--v:30%"></div></div>
+</div>
+</div></section>
+
+<section class="band end" id="contato"><div class="wrap">
+<div class="kick">Aberto a oportunidades</div>
+<h2 style="margin-top:8px">Vamos conversar?</h2>
+<div class="ctx"><a href="https://www.linkedin.com/in/gabrielferreira-marketing/" target="_blank" rel="noopener">Me contrate</a><a href="https://wa.me/5511973189921" target="_blank" rel="noopener">Bora trabalhar junto</a><a href="#instagram">Ver o trabalho</a></div>
+<div class="contacts">
+<a href="https://www.linkedin.com/in/gabrielferreira-marketing/" target="_blank" rel="noopener"><span>LinkedIn</span>in/gabrielferreira-marketing</a>
+<a href="mailto:gabriel.ff07@outlook.com"><span>E-mail</span>gabriel.ff07@outlook.com</a>
+<a href="https://wa.me/5511973189921" target="_blank" rel="noopener"><span>WhatsApp</span>(11) 97318-9921</a>
+</div>
+</div></section>
+<footer>Gabriel Ferreira · Portfolio 2026</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const D=[['Pr','#2a0f5e'],['Ae','#1f0a3d'],['Ps','#05213b'],['Ai','#3a1600'],['Ca','#0aa3c2'],['Mt','#0866ff'],['n8n','#ea4b71'],['Bd','#0e5bd8'],['Wp','#21759b'],['Py','#2b5b84'],['Sb','#249361'],['Cl','#c96442']];
+$('dock').innerHTML=D.map(([a,c])=>`<div class="ic" style="background:${c}">${a}</div>`).join('');
+$('grid9').innerHTML=[['ip5','Convite Venha testar o Hypershell'],['ip2','Contagem regressiva, faltam 3 dias'],['ip3','Até onde o Hypershell pode ajudar na sua mobilidade'],['ip4','Carregue 3 dispositivos, PowerHub 100'],['ip1','Gohobby Turbo Pro'],['ir03','4 anos lutando pra voltar a caminhar']].map(([n,a])=>`<img src="assets/${n}.webp" alt="Post do @gohobby: ${a}" loading="lazy">`).join('');
+const HL=[['Sobre nós','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'],['Sentinel','<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'],['eVTOL','<rect x="8" y="10" width="8" height="5" rx="2"/><path d="M3 7h6M15 7h6M6 7v3M18 7v3M10 15l-1 3M14 15l1 3"/>'],['Unitree','<rect x="6" y="8" width="12" height="10" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01"/>'],['DJI','<circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 8l8 8M16 8l-8 8"/>']];
+$('ighl').innerHTML=HL.map(([t,p])=>`<div><i><svg viewBox="0 0 24 24">${p}</svg></i>${t}</div>`).join('');
+const R=[['v1','Anúncio do evento Hypershell','Versão final para Meta Ads'],['v2','Variação "dor"','Teste de abordagem para anúncio'],['v3','Variação "números"','Teste de abordagem para anúncio'],['v4','PowerHub 100','Reel de apresentação do produto']];
+$('reels').innerHTML=R.map(([v,t,s])=>`<div class="rl"><div class="phone"><video src="assets/${v}.mp4" poster="assets/${v}-poster.webp" muted loop playsinline preload="none" data-auto aria-label="${t}"></video></div><b>${t}</b><span>${s}</span></div>`).join('');
+const CV=[['ir01','FlyCart 100'],['ir02','Primeiro voo do eVTOL no Brasil'],['ir09','O teste que emocionou'],['ir06','Treinamento DJI Dock 3'],['ir10','Top 5 robôs humanoides'],['ir05','Teste antes de comprar'],['ir07','Reagindo ao DJI Dock 4'],['ir12','Dock em campo'],['ir08','3 anos de Gohobby'],['ir11','GoHealth temporada 3'],['vd1','Série com o CEO'],['vd2','Série com o CEO']];
+$('covers').innerHTML=CV.map(([n,t])=>`<figure><img src="assets/${n}.webp" alt="Capa de Reel: ${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+const P=[['mg1','Gohobby apresenta solução controlada remotamente para resgate aquático','ago 2026'],['mg2','Gohobby traz ao Brasil nova remessa de robôs humanoides da Unitree','jul 2026'],['mg3','Gohobby na DroneShow 2026','jun 2026'],['mg4','Gohobby contrata ex-Samsung e Dahua para acelerar marca própria','nov 2026']];
+$('press').innerHTML=P.map(([i,t,d])=>`<figure><div class="win"><img src="assets/${i}.webp" alt="${t}" loading="lazy"></div><figcaption>${t} · ${d}</figcaption></figure>`).join('');
+const pr=$('press');const step=d=>pr.scrollBy({left:d*(pr.firstElementChild.offsetWidth+18),behavior:'smooth'});
+$('pp').onclick=()=>step(-1);$('pn').onclick=()=>step(1);
+pr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+$('masonry').innerHTML=['ig2','ia3','ig1','ia2','ct3','ia1','ig3','ip4','ia4','ig4','vd3','ip1','en2'].map(n=>`<img src="assets/${n}.webp" alt="Peça de design ou imagem de produto" loading="lazy">`).join('');
+$('pages').innerHTML=['pg1','pg2','pg3','pg4'].map(n=>`<div class="win"><img src="assets/${n}.webp" alt="Página de produto no site" loading="lazy"></div>`).join('');
+const sl=$('slides'),dots=[...$('dots').children];
+const go=d=>sl.scrollBy({left:d*sl.clientWidth,behavior:'smooth'});
+$('sp').onclick=()=>go(-1);$('sn').onclick=()=>go(1);
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('video[data-auto]')];
+if(calm){vids.forEach(v=>v.controls=true)}else if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{v.controls=true})}else v.pause()}),{threshold:.35});vids.forEach(v=>io.observe(v))}else vids.forEach(v=>v.controls=true);
+}
+</script>
+</body>
+</html>
